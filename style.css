@@ -866,90 +866,90 @@ body{background:radial-gradient(ellipse at 12% 0%,rgba(112,128,255,.13),transpar
 .light .mobile-nav{background:rgba(255,255,255,.82)}
 
 
-/* Interactive liquid-glass navigation lens */
+
+/* Liquid glass navigation */
 @media (max-width: 850px) {
   .mobile-nav {
-    position: fixed;
     isolation: isolate;
-    touch-action: pan-x;
+    overflow-x: auto;
+    overflow-y: hidden;
+    touch-action: pan-y;
+    scrollbar-width: none;
+    -webkit-overflow-scrolling: touch;
+    background: rgba(20, 22, 32, .76);
+    border: 1px solid rgba(255,255,255,.2);
+    box-shadow: 0 12px 34px rgba(0,0,0,.28), inset 0 1px 0 rgba(255,255,255,.18);
   }
-
+  .mobile-nav::-webkit-scrollbar { display:none; }
+  .mobile-nav .nav-item {
+    position: relative;
+    z-index: 2;
+    flex: 0 0 70px;
+    min-height: 54px;
+    background: transparent !important;
+    border: 0;
+    color: var(--muted);
+    transition: color .22s ease, transform .28s cubic-bezier(.2,.8,.2,1);
+    -webkit-tap-highlight-color: transparent;
+  }
+  .mobile-nav .nav-item.active {
+    color: var(--text);
+    transform: translateY(-1px);
+    text-shadow: 0 1px 12px rgba(255,255,255,.25);
+  }
   .mobile-nav .nav-glass-lens {
     position: absolute;
-    z-index: 0;
+    z-index: 1;
     top: 50%;
     left: 0;
     width: 58px;
     height: 58px;
     border-radius: 50%;
     pointer-events: none;
-    transform: translate3d(0, -50%, 0);
-    transition: transform 560ms cubic-bezier(.18, .88, .22, 1.18);
+    transform: translate3d(var(--lens-x, 0px), -50%, 0);
+    transition: transform 520ms cubic-bezier(.16,1,.3,1), width 260ms ease, filter 260ms ease;
     background:
-      radial-gradient(circle at 28% 22%, rgba(255,255,255,.42), transparent 34%),
-      radial-gradient(circle at 72% 78%, rgba(160,190,255,.15), transparent 42%),
-      rgba(255,255,255,.105);
-    border: 1px solid rgba(255,255,255,.42);
+      radial-gradient(ellipse at 28% 18%, rgba(255,255,255,.72), transparent 34%),
+      radial-gradient(ellipse at 72% 82%, rgba(150,190,255,.24), transparent 48%),
+      linear-gradient(145deg, rgba(255,255,255,.34), rgba(255,255,255,.07) 55%, rgba(255,255,255,.2));
+    border: 1px solid rgba(255,255,255,.58);
     box-shadow:
-      inset 0 1px 2px rgba(255,255,255,.55),
-      inset 0 -5px 12px rgba(255,255,255,.07),
-      0 5px 22px rgba(0,0,0,.22),
-      0 0 18px rgba(255,255,255,.08);
-    -webkit-backdrop-filter: blur(13px) saturate(190%);
-    backdrop-filter: blur(13px) saturate(190%);
-    overflow: hidden;
+      inset 0 1.5px 2px rgba(255,255,255,.75),
+      inset 0 -5px 12px rgba(255,255,255,.12),
+      0 5px 20px rgba(0,0,0,.24),
+      0 0 16px rgba(255,255,255,.13);
+    -webkit-backdrop-filter: blur(16px) saturate(220%);
+    backdrop-filter: blur(16px) saturate(220%);
+    filter: url(#taskly-liquid-distortion);
   }
-
   .mobile-nav .nav-glass-lens::before {
-    content: "";
-    position: absolute;
-    inset: 2px;
-    border-radius: inherit;
-    background: linear-gradient(135deg, rgba(255,255,255,.32), transparent 38%, rgba(255,255,255,.04) 68%, rgba(255,255,255,.2));
-    opacity: .9;
+    content:"";
+    position:absolute;
+    inset:2px;
+    border-radius:inherit;
+    background: radial-gradient(ellipse at 30% 18%, rgba(255,255,255,.55), transparent 42%);
+    opacity:.9;
   }
-
   .mobile-nav .nav-glass-lens::after {
-    content: "";
-    position: absolute;
-    inset: -3px;
-    border-radius: inherit;
-    border: 2px solid transparent;
-    background: conic-gradient(from 35deg, transparent, rgba(255,255,255,.48), rgba(140,180,255,.22), transparent 48%, rgba(255,255,255,.35), transparent 78%) border-box;
-    -webkit-mask: linear-gradient(#000 0 0) padding-box, linear-gradient(#000 0 0);
-    -webkit-mask-composite: xor;
-    mask-composite: exclude;
-    opacity: .8;
+    content:"";
+    position:absolute;
+    inset:-1px;
+    border-radius:inherit;
+    border:1px solid rgba(255,255,255,.32);
+    box-shadow: inset 0 0 12px rgba(255,255,255,.18);
   }
-
-  .mobile-nav .nav-item {
-    position: relative;
-    z-index: 1;
-    background: transparent;
-    transition: color 220ms ease, transform 220ms ease;
-  }
-
-  .mobile-nav .nav-item.active {
-    background: transparent;
-    color: var(--text);
-    transform: translateY(-1px);
-    text-shadow: 0 1px 10px rgba(255,255,255,.18);
-  }
-
-  .mobile-nav .nav-item:active {
-    transform: scale(.94);
-  }
-
-  .mobile-nav .nav-glass-lens.is-snapping {
-    transition: none;
-  }
+  .mobile-nav .nav-glass-lens.no-transition { transition:none !important; }
 }
-
+.light .mobile-nav {
+  background: rgba(246,248,255,.78);
+  border-color: rgba(255,255,255,.85);
+  box-shadow: 0 12px 34px rgba(50,60,90,.14), inset 0 1px 0 rgba(255,255,255,.9);
+}
 .light .mobile-nav .nav-glass-lens {
   background:
-    radial-gradient(circle at 28% 22%, rgba(255,255,255,.85), transparent 34%),
-    radial-gradient(circle at 72% 78%, rgba(130,150,210,.12), transparent 42%),
-    rgba(255,255,255,.38);
-  border-color: rgba(255,255,255,.8);
-  box-shadow: inset 0 1px 2px rgba(255,255,255,.9), 0 5px 22px rgba(50,60,90,.16);
+    radial-gradient(ellipse at 28% 18%, rgba(255,255,255,.96), transparent 36%),
+    radial-gradient(ellipse at 72% 82%, rgba(150,170,220,.22), transparent 48%),
+    linear-gradient(145deg, rgba(255,255,255,.82), rgba(255,255,255,.3));
+  border-color: rgba(255,255,255,.96);
+  box-shadow: inset 0 1.5px 2px #fff, 0 5px 20px rgba(50,60,90,.15);
 }
