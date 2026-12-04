@@ -1,4 +1,4 @@
-const CACHE_NAME = "taskly-v7";
+const CACHE_NAME = "taskly-v8";
 
 const FILES = [
     "./",
