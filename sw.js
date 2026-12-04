@@ -1,4 +1,4 @@
-const CACHE_NAME = "taskly-v6";
+const CACHE_NAME = "taskly-v7";
 
 const FILES = [
     "./",
@@ -7,6 +7,7 @@ const FILES = [
     "./script.js",
     "./features.js",
     "./locale.js",
+    "./mobile-glass-nav.js",
     "./manifest.json"
 ];
 
