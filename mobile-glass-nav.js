@@ -65,6 +65,7 @@
     dragging = true;
     moved = false;
     lastX = e.clientX;
+    nav._startX = e.clientX;
     previewButton = underPointer(e.clientX, e.clientY);
     if (previewButton) position(previewButton);
     nav.setPointerCapture?.(e.pointerId);
